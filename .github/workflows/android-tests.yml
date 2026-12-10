@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Enable KVM for hardware-accelerated emulator
         run: |
@@ -21,7 +21,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: "pip"
@@ -30,7 +30,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Set up Node.js & Appium
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "20"
 
